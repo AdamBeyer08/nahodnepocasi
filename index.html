@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Náhodné počasí 🌍</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #pocasi {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Náhodné místo / počasí</h1>
+<button onclick="getRandomWeather()">Zobraz počasí</button>
+
+<div id="pocasi">Klikni na tlačítko</div>
+
+<script>
+// Vygeneruje náhodné souřadnice (latitude i longitude)
+function randomCoord(min, max) {
+    return (Math.random() * (max - min) + min).toFixed(4);
+}
+
+async function getRandomWeather() {
+    const lat = randomCoord(-90, 90);
+    const lon = randomCoord(-180, 180);
+
+    const url = 
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+    try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        document.getElementById("pocasi").innerHTML =
+            `📍 Souřadnice: ${lat}, ${lon}<br>
+            🌡️ Teplota: ${data.current_weather.temperature} °C<br>
+            💨 Vítr: ${data.current_weather.windspeed} m/s<br>
+            ⏱️ Čas: ${data.current_weather.time}`;
+
+    } catch (err) {
+        document.getElementById("pocasi").innerText = "Chyba při načítání počasí.";
+    }
+}
+</script>
+
+</body>
+</html>
